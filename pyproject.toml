@@ -7,7 +7,7 @@ name = "polaris"
 version = "0.1.0"
 description = "Cross-temporal landmark matching experiments and CLI toolkit."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.10,<3.13"
 authors = [{ name = "POLARIS contributors" }]
 classifiers = [
     "Programming Language :: Python :: 3",
