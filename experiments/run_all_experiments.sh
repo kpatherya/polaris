@@ -26,8 +26,12 @@ echo ""
 MODEL_PATH="${MODEL_PATH:-checkpoints/llava-fastvithd_0.5b_stage2}"
 DETECTIONS="${DETECTIONS:-data/detections.json}"
 LEGACY_DETECTIONS="artifacts/archive/experiments_legacy/outputs/detections.json"
-WINTER_DEPTH="${WINTER_DEPTH:-/Volumes/KAUSAR/rover_dataset/2024-01-13/realsense_D435i/depth}"
-AUTUMN_DEPTH="${AUTUMN_DEPTH:-/Volumes/KAUSAR/rover_dataset/2024-04-11/realsense_D435i/depth}"
+# Depth folders for the full pipeline, e.g.
+#   <rover_dataset>/2024-01-13/realsense_D435i/depth (winter)
+#   <rover_dataset>/2024-04-11/realsense_D435i/depth (autumn)
+# If unset, the full pipeline runs without depth validation.
+WINTER_DEPTH="${WINTER_DEPTH:-}"
+AUTUMN_DEPTH="${AUTUMN_DEPTH:-}"
 RESULTS_DIR="${RESULTS_DIR:-artifacts/runs/latest}"
 BASELINE_A_LOG="$RESULTS_DIR/baseline_a_results.csv"
 BASELINE_B_LOG="$RESULTS_DIR/baseline_b_results.csv"
@@ -59,6 +63,8 @@ echo "Configuration:"
 echo "  Model: $MODEL_PATH"
 echo "  Detections: $DETECTIONS"
 echo "  Results dir: $RESULTS_DIR"
+echo "  Winter depth: ${WINTER_DEPTH:-<unset, depth check skipped>}"
+echo "  Autumn depth: ${AUTUMN_DEPTH:-<unset, depth check skipped>}"
 echo "  Autumn test frames: ${AUTUMN_FRAMES[@]}"
 echo "  Winter test frames: ${WINTER_FRAMES[@]}"
 echo ""
