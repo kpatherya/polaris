@@ -30,8 +30,12 @@ uv run polaris match --strategy baseline-b \
 
 ## 5) Run all configured experiments
 
+`baseline-a` and `full-pipeline` need FastVLM checkpoints (`bash scripts/get_models.sh`).
+Depth folders are read from environment variables; if unset, the depth check is skipped.
+
 ```bash
-bash experiments/run_all_experiments.sh
+WINTER_DEPTH=/path/to/winter/depth AUTUMN_DEPTH=/path/to/autumn/depth \
+  bash experiments/run_all_experiments.sh
 ```
 
 ## 6) Optional utilities
@@ -44,5 +48,7 @@ uv run polaris convert-video --input-dir /path/to/rgb --output-path output.mp4
 ## Assumptions
 
 - You have local access to RGB/depth directories referenced by your detection JSON.
+  The archived snapshot (`artifacts/archive/experiments_legacy/outputs/detections.json`)
+  stores absolute paths from the author's machine; rewrite `image_path` before using it.
 - You have compatible hardware/software for model inference (CPU/MPS/CUDA).
 - This document does not pin dataset locations because they are environment-specific.
