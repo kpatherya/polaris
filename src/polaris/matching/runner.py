@@ -16,6 +16,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from tqdm import tqdm
 
+from polaris.device import resolve_device
 from polaris.matching.primitives import DepthValidator, FastVLMAnalyzer, KeypointMatcher
 
 
@@ -695,19 +696,6 @@ def print_summary(
             f"g={result['geometric_confidence']:.3f} "
             f"iou={quality.get('avg_iou', 0.0):.3f}"
         )
-
-
-def resolve_device(device: str) -> str:
-    """Map "auto" to cuda, mps or cpu, whichever is available."""
-    if device != "auto":
-        return device
-    import torch
-
-    if torch.cuda.is_available():
-        return "cuda"
-    if torch.backends.mps.is_available():
-        return "mps"
-    return "cpu"
 
 
 def run_matching_job(
