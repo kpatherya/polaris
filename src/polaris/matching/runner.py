@@ -697,6 +697,19 @@ def print_summary(
         )
 
 
+def resolve_device(device: str) -> str:
+    """Map "auto" to cuda, mps or cpu, whichever is available."""
+    if device != "auto":
+        return device
+    import torch
+
+    if torch.cuda.is_available():
+        return "cuda"
+    if torch.backends.mps.is_available():
+        return "mps"
+    return "cpu"
+
+
 def run_matching_job(
     *,
     strategy_name: str,
@@ -727,10 +740,16 @@ def run_matching_job(
         limit=limit,
     )
 
+    if not os.path.exists(query_frame["image_path"]):
+        raise FileNotFoundError(
+            f"Query image not found: {query_frame['image_path']}. "
+            "image_path entries in the detections JSON must point to RGB frames on this machine."
+        )
+
     components = MatchingComponents(
         strategy=strategy,
         model_path=model_path,
-        device=device,
+        device=resolve_device(device),
         keypoint_method=keypoint_method,
     )
 
@@ -807,7 +826,7 @@ def run_match_cli(argv: list[str] | None = None, default_strategy: str | None = 
         parser.set_defaults(strategy=default_strategy)
 
     parser.add_argument("--model-path", default="checkpoints/llava-fastvithd_0.5b_stage2", help="FastVLM model path")
-    parser.add_argument("--device", default="mps", help="Inference device")
+    parser.add_argument("--device", default="auto", help="Inference device: auto, cuda, mps or cpu")
 
     query_group = parser.add_mutually_exclusive_group(required=True)
     query_group.add_argument("--autumn-idx", type=int, help="Autumn query index")
