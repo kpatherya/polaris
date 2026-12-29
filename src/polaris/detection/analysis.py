@@ -13,18 +13,19 @@ from PIL import Image
 from transformers import OwlViTForObjectDetection, OwlViTProcessor
 
 from polaris.config import EXPANDED_GARDEN_QUERIES, RECOMMENDED_GARDEN_QUERIES, get_threshold
+from polaris.device import resolve_device
 
 
 def analyze_detections(
     image_dir: Path,
     queries: list[str],
     num_samples: int = 20,
-    device: str = "mps",
+    device: str = "auto",
 ) -> dict[str, dict[str, float]]:
     """Analyze OWL-ViT score distributions for a list of object queries."""
     processor = OwlViTProcessor.from_pretrained("google/owlvit-base-patch32")
     model = OwlViTForObjectDetection.from_pretrained("google/owlvit-base-patch32")
-    model.to(torch.device(device))
+    model.to(torch.device(resolve_device(device)))
 
     image_paths = sorted([p for p in image_dir.glob("*.png") if not p.name.startswith("._")])
     if len(image_paths) > num_samples:
@@ -112,7 +113,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--image-dir", required=True, help="Directory containing RGB frames")
     parser.add_argument("--num-samples", type=int, default=20, help="Sample size")
     parser.add_argument("--output-dir", default="detection_analysis", help="Output folder")
-    parser.add_argument("--device", default="mps", help="Inference device: mps/cuda/cpu")
+    parser.add_argument("--device", default="auto", help="Inference device: auto, cuda, mps or cpu")
     parser.add_argument(
         "--query-set",
         choices=["recommended", "expanded", "all"],

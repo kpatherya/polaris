@@ -475,7 +475,7 @@ def main():
     parser.add_argument("--video-path", type=str, required=True,
                        help="Path to input video file")
     parser.add_argument("--model-path", type=str,
-                       default="/Users/kausar/Documents/ml-fastvlm/checkpoints/llava-fastvithd_1.5b_stage2",
+                       default="checkpoints/llava-fastvithd_1.5b_stage2",
                        help="Path to FastVLM model checkpoint")
     parser.add_argument("--experiment", type=str, default="all",
                        choices=['all', '1', '2', '3', '4', '5'],

@@ -423,7 +423,7 @@ def main():
                        default="data/fourseasons/officeloop",
                        help="Directory containing office loop videos")
     parser.add_argument("--model-path", type=str,
-                       default="/Users/kausar/Documents/ml-fastvlm/checkpoints/llava-fastvithd_1.5b_stage2",
+                       default="checkpoints/llava-fastvithd_1.5b_stage2",
                        help="Path to FastVLM model checkpoint")
     parser.add_argument("--output-dir", type=str, 
                        default="./office_loop_analysis",

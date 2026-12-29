@@ -7,7 +7,7 @@ name = "polaris"
 version = "0.1.0"
 description = "Cross-temporal landmark matching experiments and CLI toolkit."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.10,<3.13"
 authors = [{ name = "POLARIS contributors" }]
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -16,11 +16,13 @@ classifiers = [
     "Intended Audience :: Science/Research",
 ]
 dependencies = [
+    "accelerate>=1.6",
     "numpy>=1.26,<2.0",
     "opencv-python>=4.9",
     "pillow>=10.0",
     "scikit-learn>=1.2",
     "sentencepiece>=0.1.99",
+    "timm>=1.0.15",
     "tokenizers>=0.21",
     "torch>=2.6.0",
     "torchvision>=0.21.0",
@@ -43,7 +45,7 @@ dev = [
 polaris = "polaris.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/polaris"]
+packages = ["src/polaris", "llava"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
